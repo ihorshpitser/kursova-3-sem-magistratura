@@ -8,6 +8,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrow
+from matplotlib.ticker import FuncFormatter
+
+COMMA = FuncFormatter(lambda x, _: f"{x:g}".replace(".", ",").replace("-", "−"))
 
 os.makedirs("figs", exist_ok=True)
 CN = [r"$\sigma_{rr}$", r"$\sigma_{zz}$", r"$\sigma_{rz}$", r"$\sigma_{\varphi\varphi}$"]
@@ -72,12 +75,13 @@ for typ in ["lame", "partial"]:
     for c in range(4):
         a = ax.flat[c]
         a.plot(r, P["F"][m][row, c], "k-", lw=2, label="густа сітка")
-        a.plot(r, P["C"][m][row, c], "r.--", lw=0.8, ms=4, label="груба (пряме)")
-        a.plot(r, P["S"][m][row, c], "g^:", lw=0.8, ms=3, label="груба (згладжене)")
-        a.plot(r, P["sig"][m][row, c], "b.-", lw=0.8, ms=4, label="груба + НМ")
-        a.set_title(CN[c] + r" $/S_\sigma$"); a.set_xlabel("r, см"); a.grid(alpha=0.3)
+        a.plot(r, P["C"][m][row, c], "r.--", lw=0.8, ms=4, label="груба: безпосередньо обчислені")
+        a.plot(r, P["S"][m][row, c], "g^:", lw=0.8, ms=3, label="груба: згладжені")
+        a.plot(r, P["sig"][m][row, c], "b.-", lw=0.8, ms=4, label="груба: скориговані НМ")
+        a.set_title(CN[c] + r" $/S_\sigma$"); a.set_xlabel("$r$, см"); a.grid(alpha=0.3)
+        a.xaxis.set_major_formatter(COMMA); a.yaxis.set_major_formatter(COMMA)
         a.legend(fontsize=7, loc="best")
     zz = mt["z_a"] + l / 41 * (mt["z_b"] - mt["z_a"])
-    fig.suptitle(f"задача {t}, переріз z={zz:.3f} см, ρ={rho[t]:.3f}", fontsize=10)
+    fig.suptitle(f"задача {t}, переріз $z$ = {zz:.3f} см, $\\rho$ = {rho[t]:.3f}".replace(".", ","), fontsize=10)
     plt.tight_layout(); plt.savefig(f"figs/profile_{typ}.png", dpi=150); plt.close()
 print("рисунки збережено в figs/")

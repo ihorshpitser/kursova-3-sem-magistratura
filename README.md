@@ -16,16 +16,5 @@
 | `make_tables.py` | підсумкові таблиці |
 | `plots.py` | рисунки |
 
-## Запуск
-
-```
-pip install -r requirements.txt
-python check_lame.py        # кілька секунд
-python gen_data.py          # ~10–20 хв, створює data.npz і meta.json
-python run_experiments.py   # ~0,5–1 год на CPU, створює results/
-python make_tables.py
-python plots.py             # створює figs/
-```
-
 Значення генераторів випадкових чисел зафіксовані, тому повторний запуск дає ті самі результати
 (з точністю до останнього знаку на різних процесорах).
